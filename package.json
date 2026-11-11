@@ -1,0 +1,9 @@
+{
+  "name": "florida-dental-group-kendall",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static bilingual Florida Dental Group of Kendall site",
+  "scripts": {
+    "dev": "node dev-server.cjs"
+  }
+}

@@ -58,11 +58,22 @@ const stockImages={
 document.querySelectorAll('[data-image]').forEach(el=>{
   const depth=location.pathname.includes('/es/services/')?'../..':location.pathname.includes('/services/')?'..':location.pathname.includes('/es/')?'..':'.';
   const local=`${depth}/public/images/${el.dataset.image}`;
+  // Keep the original, consented patient-result photos unchanged; use optimized
+  // WebP derivatives for the clinic's other images, with original-file fallback.
+  const useWebP=!el.dataset.image.startsWith('result-');
+  const webp=`${depth}/public/images/${el.dataset.image.replace(/\.(jpg|jpeg|png)$/i,'.webp')}`;
   const apply=src=>{el.style.backgroundImage=`url("${src}")`;el.classList.add('image-loaded')};
-  const img=new Image();
-  img.onload=()=>apply(local);
-  img.onerror=()=>{const remote=el.dataset.image.startsWith("result-")?null:stockImages[el.dataset.image];if(remote){const fallback=new Image();fallback.onload=()=>apply(remote);fallback.src=remote;}else{console.warn("Required local image missing:",local);}};
-  img.src=local;
+  const tryImage=(src,allowOriginal)=>{
+    const img=new Image();
+    img.onload=()=>apply(src);
+    img.onerror=()=>{
+      if(allowOriginal){tryImage(local,false);return;}
+      // Do not substitute unrelated stock images for missing site photographs.
+      console.warn('Required local image missing:',local);
+    };
+    img.src=src;
+  };
+  tryImage(useWebP?webp:local,useWebP);
 });
 
 // V7 service need storytelling
@@ -72,32 +83,5 @@ const needCopy={
 };
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{const box=document.querySelector('.need-intro');if(!box)return;const lang=document.documentElement.lang==='es'?'es':'en';const [h,p]=needCopy[lang][btn.dataset.filter]||needCopy[lang].all;box.querySelector('h2').textContent=h;box.querySelector('p').textContent=p;}));
 
-// Temporary email-draft appointment requests. No data is transmitted by the website.
-document.querySelectorAll('[data-email-request]').forEach(form=>form.addEventListener('submit',event=>{
-  event.preventDefault();
-  if(!form.reportValidity())return;
-  const es=document.documentElement.lang==='es';
-  const data=new FormData(form);
-  const get=key=>String(data.get(key)||'').trim().replace(/[\r\n]+/g,' ');
-  const subject=es?'Solicitud de cita - Florida Dental Group of Kendall':'Appointment request - Florida Dental Group of Kendall';
-  const lines=es?[
-    'Hola, quisiera solicitar una cita.','',
-    'Nombre: '+get('name'),'Teléfono: '+get('phone'),'Correo: '+get('email'),
-    'Servicio de interés: '+get('service'),'Tipo de paciente: '+get('patient_type'),
-    'Día preferido: '+get('preferred_day'),'Horario preferido: '+get('preferred_time'),
-    'Nota general (sin información médica): '+get('message'),'',
-    'Entiendo que esta solicitud no confirma una cita.'
-  ]:[
-    'Hello, I would like to request an appointment.','',
-    'Name: '+get('name'),'Phone: '+get('phone'),'Email: '+get('email'),
-    'Service of interest: '+get('service'),'Patient type: '+get('patient_type'),
-    'Preferred day: '+get('preferred_day'),'Preferred time: '+get('preferred_time'),
-    'General note (no medical information): '+get('message'),'',
-    'I understand this request does not confirm an appointment.'
-  ];
-  const status=form.querySelector('[data-mail-status]');
-  if(status)status.textContent=es?'Se abrirá un borrador. Debe pulsar Enviar en su aplicación de correo. Si no se abre, llame al (305) 735-2888.':'Your email draft should open. You must press Send in your email app. If nothing opens, call (305) 735-2888.';
-  window.location.href='mailto:info@floridadentalgroup.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
-}));
 // V7 accessible before/after comparison
  document.querySelectorAll('.ba-slider').forEach(slider=>{const range=slider.querySelector('.ba-range');range?.addEventListener('input',()=>slider.style.setProperty('--pos',`${range.value}%`));});

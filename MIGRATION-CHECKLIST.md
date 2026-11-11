@@ -1,27 +1,24 @@
-# Florida Dental Group of Kendall — SEO Migration Checklist
+# Current verification checklist — Florida Dental Group of Kendall
 
-## Completed in this package
-- Unique English and Spanish page titles/descriptions; canonical URLs for production domain.
-- English/Spanish hreflang on matching core pages.
-- Dentist structured data on homepage, sitemap.xml and robots.txt.
-- Selected relevant old service URL redirects in vercel.json.
-- Prominent mobile click-to-call link and homepage phone action.
-- Improved homepage heading and corrected awkward copy.
+This checklist supersedes the original pre-migration instructions. The website has already moved to Vercel; do not repeat the domain migration.
 
-## CRITICAL: must complete before going live
-1. Appointment/contact forms are FRONT-END DEMOS and do not send inquiries. Connect a HIPAA-appropriate scheduling/communication workflow and verify end-to-end delivery. Do not send protected health information to ad pixels or analytics.
-2. Verify hours, dentist names and licenses, insurance plans, financing terms, phone, address, treatment claims, photos, and consent for testimonials.
-3. Replace placeholder photographs with owned/licensed real clinic photos.
-4. Confirm the domain will be **www.floridadentalgroup.com**; if using the non-www hostname instead, update all canonical/hreflang/schema/sitemap URLs. Redirect alternate hostname to canonical.
-5. Check all legacy indexed pages and backlink targets against a full URL inventory; the redirects included here cover only URLs shown in screenshots, not a full migration map. Avoid redirecting unrelated pages to the homepage.
-6. Ensure preview domain is not indexed after production deployment; do not accidentally block the production domain.
-7. Add GA4 and Google Ads conversions with compliant tracking; test click-to-call and completed appointment requests separately.
-8. Confirm redirects, status codes, sitemap, canonicals, hreflang, structured data and internal links on production after deployment.
-9. Submit sitemap in Google Search Console and monitor indexed pages and non-branded clicks weekly.
-10. Review page content for medical accuracy, originality, clinician attribution and substantive patient FAQs. Technical SEO alone cannot guarantee rankings.
+## Package checks
+- 36 English/Spanish HTML pages and matching sitemap URLs.
+- 29 Vercel redirect rules, preserving legacy Google sitelinks.
+- Local favicon links and 2-second cleaning offer; patient cases preserved.
+- Separate phone and SMS numbers; bilingual labels.
+- Unique titles/descriptions; EN/ES canonicals and hreflang; Dentist and Service JSON-LD.
+- Local development: `npm run dev` then http://localhost:5173/.
 
-## Important notes
-- `/robots.txt` appearing as crawled-not-indexed is not a concern; robots.txt is not a search landing page.
-- The three old hostname/HTTP redirects are expected when they point to the preferred canonical hostname.
-- Obsolete template tag and event pages may correctly remain 404/410.
-- Vercel configuration assumes a static deployment with files at project root. Test Vercel routing before launch.
+## Production checks still required
+1. Verify the latest Vercel deployment is Production on the existing www domain.
+2. Verify 308 apex-to-www, HTTPS, sitemap, robots and all important 301/308 redirects via a browser or production HTTP tester.
+3. Confirm the new favicon is accessible at `/favicon.ico` and `/favicon-48.png` (Google's search icon may lag recrawling).
+4. Confirm the $50 offer terms with the clinic before publication; avoid claiming X-rays, deep cleaning, patient-category eligibility, or an expiration date.
+5. Test phone and SMS actions on real phones, and Outlook incoming/outgoing mail following the earlier DNS change.
+6. Verify real Formspree notification delivery for both contact languages with dummy details *after compliance review*; the contact request does not confirm an appointment.
+7. Review Google Business Profile categories and services; independently verify provider credentials, hours, insurance and location details.
+8. Verify Core Web Vitals, mobile display, keyboard access and performance in the real deployment.
+9. Monitor Google Search Console: indexed URLs, old URL redirect errors, nonbranded impressions and clicks.
+
+See `SITE-SEO-AUDIT-2026-11.md` for limitations and detailed audit results.
