@@ -1,6 +1,41 @@
 {
   "redirects": [
     {
+      "source": "/es/smile-design",
+      "destination": "/es/services/smile-design.html",
+      "permanent": true
+    },
+    {
+      "source": "/es/dental-implant",
+      "destination": "/es/services/dental-implants.html",
+      "permanent": true
+    },
+    {
+      "source": "/es/oral-surgery",
+      "destination": "/es/services/oral-surgery.html",
+      "permanent": true
+    },
+    {
+      "source": "/es/whitening",
+      "destination": "/es/services/whitening.html",
+      "permanent": true
+    },
+    {
+      "source": "/es/preventive",
+      "destination": "/es/services/preventive.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/es/blog",
+      "destination": "/es/blog.html",
+      "permanent": true
+    },
+    {
       "source": "/vk2/oral-surgery/",
       "destination": "/services/oral-surgery.html",
       "permanent": true
