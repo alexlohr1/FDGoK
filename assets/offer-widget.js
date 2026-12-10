@@ -7,27 +7,27 @@
     const iconUrl = script ? new URL('../favicon-48.png', script.src).href : '/favicon-48.png';
     const es = document.documentElement.lang.toLowerCase().startsWith('es');
     const lang = es ? 'es' : 'en';
-    const storageKey = 'fdgk-cleaning-offer-dismissed-first-visit-v2';
+    const storageKey = 'fdgk-exam-offer-dismissed-first-visit-v3';
     const forcePreview = location.protocol === 'file:' || new URLSearchParams(location.search).has('preview_offer');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('fdg-reduce-motion');
     const copy = es ? {
-      bubble: 'Oferta especial', sub: '$50 · Limpieza + examen', aria: 'Ver oferta especial de limpieza dental por $50', close: 'Cerrar promoción',
-      kicker: 'OFERTA ESPECIAL · KENDALL, MIAMI', title: 'Limpieza dental + examen',
-      description: 'Cuida tu sonrisa con nuestra oferta de limpieza y examen dental en Florida Dental Group of Kendall.',
-      hours: 'Horario: lunes a sábado, de 9 a. m. a 5 p. m. (hora del Este)',
+      bubble: 'Oferta especial', sub: '$15 · Examen + rayos X', aria: 'Ver oferta de examen dental y rayos X por $15', close: 'Cerrar promoción',
+      kicker: 'OFERTA ESPECIAL · KENDALL, MIAMI', title: 'Examen dental + rayos X',
+      description: 'Consulta por nuestra oferta de examen dental y radiografías en Florida Dental Group of Kendall.', cleaning: 'La limpieza para adultos cuesta $71 por separado y no está incluida.',
+      hours: 'Horario: lunes a viernes, de 9 a. m. a 5 p. m. (hora del Este)',
       note: 'Para llamar, comunícate durante el horario de atención. Puedes enviarnos un SMS en cualquier momento.',
       call: 'Llámanos', text: 'Envíanos un SMS',
-      terms: 'Consulta con nuestro equipo los detalles y condiciones de la oferta. Los tratamientos adicionales no están incluidos salvo que se indiquen expresamente.',
-      sms: '¡Hola! Me interesa la oferta de limpieza dental y examen por $50 de Florida Dental Group of Kendall. ¿Podrían darme más información?'
+      terms: 'Las tarifas anunciadas son tarifas mínimas. Consulta los procedimientos incluidos y los términos de vigencia con nuestro equipo. La limpieza ($71) y otros tratamientos son adicionales. La cita requiere confirmación.',
+      sms: '¡Hola! Me interesa la oferta de examen dental y radiografías por $15. ¿Podrían darme más información?'
     } : {
-      bubble: 'Special Offer', sub: '$50 · Cleaning + Exam', aria: 'View $50 dental cleaning and exam special offer', close: 'Close promotion',
-      kicker: 'SPECIAL OFFER · KENDALL, MIAMI', title: 'Dental Cleaning + Exam',
-      description: 'Care for your smile with our cleaning and dental exam offer at Florida Dental Group of Kendall.',
-      hours: 'Office hours: Monday–Saturday, 9 AM–5 PM (ET)',
+      bubble: 'Special Offer', sub: '$15 · Exam + X-Rays', aria: 'View $15 dental exam and X-rays special offer', close: 'Close promotion',
+      kicker: 'SPECIAL OFFER · KENDALL, MIAMI', title: 'Dental Exam + X-Rays',
+      description: 'Ask about our dental exam and X-rays offer at Florida Dental Group of Kendall.', cleaning: 'Adult cleaning is $71 separately and is not included.',
+      hours: 'Office hours: Monday–Friday, 9 AM–5 PM (ET)',
       note: 'For calls, please contact us during office hours. You can text us anytime.',
       call: 'Call Now', text: 'Text Us',
-      terms: 'Ask our team for offer details and conditions. Additional treatments are not included unless expressly stated.',
-      sms: 'Hi! I am interested in the $50 dental cleaning and exam offer at Florida Dental Group of Kendall. Could you tell me more?'
+      terms: 'Advertised fees are minimum fees. Ask our team about included procedures and the offer period. Cleaning ($71) and additional treatment are separate. Appointments require confirmation.',
+      sms: 'Hi! I am interested in the $15 dental exam and X-rays offer. Could you share the details?'
     };
     const markup = `
     <button type="button" class="offer-launcher" id="cleaning-offer-launcher" aria-label="${copy.aria}" aria-haspopup="dialog" aria-controls="cleaning-offer" aria-expanded="false">
@@ -38,8 +38,9 @@
       <div class="cleaning-offer-panel">
         <button class="cleaning-offer-close" type="button" data-offer-close aria-label="${copy.close}">&times;</button>
         <div class="cleaning-offer-kicker">${copy.kicker}</div>
-        <div class="cleaning-offer-price">$50</div>
+        <div class="cleaning-offer-price">$15</div>
         <h2 id="cleaning-offer-title">${copy.title}</h2>
+        <p class="cleaning-offer-separate">${copy.cleaning}</p>
         <p id="cleaning-offer-description" class="cleaning-offer-description">${copy.description}</p>
         <p class="cleaning-offer-hours">${copy.hours}</p>
         <p class="cleaning-offer-hours-note">${copy.note}</p>
@@ -104,7 +105,7 @@
       hideLauncher();
       const dialogRect = dialog.getBoundingClientRect();
       const start = fromBubble ? transformBetween(bubbleRect,dialogRect) : 'translateY(14px) scale(.965)';
-      if (!reducedMotion && dialog.animate) {
+      if (!reducedMotion() && dialog.animate) {
         activeAnimation = dialog.animate([
           {transform:start,opacity:fromBubble?.80:0,borderRadius:fromBubble?'999px':'24px'},
           {transform:'translate(0px, 0px) scale(1)',opacity:1,borderRadius:'24px'}
@@ -132,7 +133,7 @@
       const dialogRect=dialog.getBoundingClientRect();
       const bubbleRect=launcher.getBoundingClientRect();
       dialog.classList.add('offer-is-closing');
-      if (!reducedMotion && dialog.animate) {
+      if (!reducedMotion() && dialog.animate) {
         activeAnimation=dialog.animate([
           {transform:'translate(0px, 0px) scale(1)',opacity:1,borderRadius:'24px'},
           {transform:transformBetween(bubbleRect,dialogRect),opacity:.12,borderRadius:'999px'}

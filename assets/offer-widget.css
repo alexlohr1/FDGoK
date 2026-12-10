@@ -112,3 +112,19 @@ dialog#cleaning-offer.offer-is-closing::backdrop{animation:fdg-offer-backdrop-ou
 }
 @media(max-width:360px){.offer-launcher{right:9px;bottom:85px}}
 @media(prefers-reduced-motion:reduce){.offer-launcher{transition:none!important}dialog#cleaning-offer[open]::backdrop,dialog#cleaning-offer.offer-is-closing::backdrop{animation:none!important}}
+
+/* Exam promotion: keep cleaning price a visibly separate, small line beneath the main exam offer. */
+#cleaning-offer .cleaning-offer-separate{font-size:13px;color:#2c6073;font-weight:750;line-height:1.5;margin:-3px 0 12px}
+
+/* Small fit refinement for the first-visit offer on shorter screens. */
+@media(min-height:561px){
+  dialog#cleaning-offer{width:min(496px,calc(100vw - 36px))}
+  #cleaning-offer .cleaning-offer-panel{padding-top:32px;padding-bottom:23px}
+  #cleaning-offer .cleaning-offer-price{font-size:clamp(62px,9vw,79px)}
+  #cleaning-offer .cleaning-offer-hours-note{margin-bottom:14px}
+}
+@media(max-width:560px) and (min-height:561px){
+  dialog#cleaning-offer{width:calc(100vw - 28px)}
+  #cleaning-offer .cleaning-offer-panel{padding:29px 18px 20px}
+  #cleaning-offer .cleaning-offer-price{font-size:61px}
+}

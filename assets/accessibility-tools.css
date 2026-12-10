@@ -1,0 +1,48 @@
+/* Site-wide user preference tools. Complements, not replaces, WCAG-accessible design. */
+.fdg-skip-link{position:fixed;z-index:25000;left:12px;top:8px;padding:12px 16px;background:#082c47;color:#fff!important;border-radius:8px;transform:translateY(-160%)}
+.fdg-skip-link:focus{transform:none;outline:3px solid #f5c443}
+.fdg-accessibility-trigger{position:fixed;z-index:12001;right:26px;bottom:106px;width:58px;height:58px;padding:0;background:#ffffff;color:#075b80;border:2px solid #0b86ae;border-radius:50%;box-shadow:0 10px 30px rgba(7,43,67,.22);display:grid;place-items:center;cursor:pointer}
+.fdg-accessibility-trigger:hover,.fdg-accessibility-trigger[aria-expanded="true"]{background:#e5f7fc}
+.fdg-accessibility-trigger svg{width:30px;height:30px}
+.fdg-accessibility-trigger:focus-visible,.fdg-accessibility-panel :focus-visible,.fdg-instagram-fixed:focus-visible{outline:3px solid #efb536;outline-offset:3px}
+.fdg-instagram-fixed{position:fixed;z-index:12001;left:24px;bottom:29px;width:52px;height:52px;border-radius:50%;background:#0c7397;color:white!important;display:grid;place-items:center;border:1px solid #fff;box-shadow:0 9px 28px rgba(7,43,67,.22)}
+.fdg-instagram-fixed:hover{background:#064b6b;transform:translateY(-2px)}
+.fdg-instagram-fixed svg{width:26px;height:26px}
+.fdg-accessibility-panel{position:fixed;z-index:12002;right:24px;bottom:179px;width:min(350px,calc(100vw - 32px));max-height:min(600px,calc(100dvh - 140px));overflow:auto;background:#fff;color:#0c2530;border:2px solid #0a6585;border-radius:18px;box-shadow:0 25px 75px rgba(0,30,50,.32);padding:22px;font:16px/1.45 Arial,sans-serif}
+.fdg-accessibility-panel[hidden]{display:none!important}
+.fdg-accessibility-panel h2{font:bold 21px/1.3 Arial,sans-serif!important;margin:0 36px 9px 0;color:#0c2530}
+.fdg-accessibility-panel p{font:14px/1.5 Arial,sans-serif!important;color:#2f4b5a;margin:0 0 18px}
+.fdg-accessibility-close{position:absolute;top:12px;right:12px;background:#e5f6fb;color:#10455a;border:0;border-radius:50%;height:36px;width:36px;font-size:23px;cursor:pointer}
+.fdg-accessibility-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fdg-accessibility-options button,.fdg-accessibility-reset{border:1.5px solid #0c718e;background:#effaff;color:#09374b;min-height:48px;border-radius:9px;padding:9px 10px;font:bold 13px/1.25 Arial,sans-serif;cursor:pointer;letter-spacing:normal;text-transform:none}
+.fdg-accessibility-options button[aria-pressed="true"]{background:#085d7b;color:white}
+.fdg-accessibility-reset{width:100%;margin-top:12px;background:#fff}
+.fdg-accessibility-note{display:block;margin-top:12px;font:12px/1.45 Arial,sans-serif;color:#365362}
+html.fdg-large-text{font-size:118%}
+html.fdg-larger-text{font-size:135%}
+/* Scale common fixed-size text without using CSS transform; site layout remains responsive. */
+html.fdg-large-text body :is(p,li,label,input,textarea,select,.service-card p,.footer p){font-size:1.06em}
+html.fdg-larger-text body :is(p,li,label,input,textarea,select,.service-card p,.footer p){font-size:1.16em}
+html.fdg-underlined-links body a:not(.btn):not(.social-btn):not(.offer-launcher):not(.fdg-instagram-fixed){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+html.fdg-readable-font body,html.fdg-readable-font :is(h1,h2,h3,h4,p,li,span,a,button,label,input,select,textarea){font-family:Arial,Verdana,sans-serif!important}
+html.fdg-spacing body{line-height:1.95!important;letter-spacing:.025em}
+html.fdg-spacing body p{margin-bottom:1.4em}
+html.fdg-reduce-motion *,html.fdg-reduce-motion *::before,html.fdg-reduce-motion *::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
+html.fdg-high-contrast body{background:#fff!important;color:#111!important}
+html.fdg-high-contrast body :is(p,li,small,label,span){color:inherit}
+html.fdg-high-contrast body a{color:#064f78}
+html.fdg-high-contrast :is(.topbar,.footer){background:#050e15!important;color:#fff!important}
+html.fdg-high-contrast :is(.topbar,.footer) :is(p,a,span,li){color:#fff!important}
+html.fdg-high-contrast :is(.nav,.section.soft,.pagehero){background:#fff!important;color:#111!important}
+html.fdg-high-contrast .btn{background:#064d71!important;color:#fff!important;border-color:#064d71!important}
+html.fdg-high-contrast :is(input,select,textarea){border-color:#111!important;color:#111!important}
+@media(max-width:700px){
+ .fdg-accessibility-trigger{bottom:calc(162px + env(safe-area-inset-bottom,0px));right:16px;width:49px;height:49px}
+ .fdg-accessibility-trigger svg{width:26px;height:26px}
+ .fdg-instagram-fixed{left:13px;bottom:calc(94px + env(safe-area-inset-bottom,0px));width:46px;height:46px}
+ .fdg-accessibility-panel{right:14px;bottom:calc(227px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 248px)}
+}
+@media(max-width:360px){.fdg-accessibility-trigger{right:9px;bottom:156px;width:44px;height:44px}.fdg-accessibility-panel{bottom:214px;max-height:calc(100dvh - 233px)}}
+@media(prefers-reduced-motion:reduce){.fdg-instagram-fixed{transition:none}}
+
+@media(max-width:360px){.fdg-instagram-fixed{left:8px;bottom:calc(157px + env(safe-area-inset-bottom,0px));width:42px;height:42px}}
