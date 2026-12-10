@@ -27,7 +27,6 @@
   const syncContactMethod = () => {
     const byPhone = method.value === 'Phone';
     for (const [input, active] of [[phone, byPhone], [email, !byPhone]]) {
-      input.disabled = !active;
       input.required = active;
       form.querySelector('label[for="' + input.id + '"] [data-required-marker]').hidden = !active;
     }
@@ -45,9 +44,13 @@
     button.textContent = button.dataset.loadingLabel || strings.loading;
     form.setAttribute('aria-busy', 'true');
     try {
+      const payload = new FormData(form);
+      for (const input of [email, phone]) {
+        if (!input.required && !input.value.trim()) payload.delete(input.name);
+      }
       const response = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: payload,
         headers: { 'Accept': 'application/json' }
       });
       const result = await response.json().catch(() => null);

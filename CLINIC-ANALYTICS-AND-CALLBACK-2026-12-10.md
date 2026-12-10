@@ -3,7 +3,7 @@
 ## Ready to deploy
 - The seven confirmed legacy routes return a permanent redirect directly to their existing, same-language service or blog page. Existing rules are preserved.
 - “Request an appointment” / “Solicita una cita” replaces the instant-booking wording. The site still only requests a callback.
-- Contact method appears before contact details. Only the selected method is enabled and required. The existing Formspree endpoint is retained. No form values are sent to Analytics.
+- Contact method appears before contact details. Only the selected method is required; both stay editable. Secondary details are included if provided and omitted if blank. The existing Formspree endpoint is retained. No form values are sent to Analytics.
 - The browser emits two separate **local events** with no payload: `fdg:phone_tap` and `fdg:callback_success`. The latter fires only on acknowledged success. They are testable hooks; the ZIP does not send them to Google, store them, or add any patient tracking service. Count actual callbacks in the clinic's existing approved workflow, not from phone clicks.
 
 ## Google Analytics rollout
