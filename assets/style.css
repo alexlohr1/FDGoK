@@ -339,3 +339,15 @@
 html.fdg-reduce-motion .fdg-offer-strip-track{animation:none!important;will-change:auto}
 html.fdg-reduce-motion .fdg-offer-strip-flow{overflow-x:auto;mask-image:none;-webkit-mask-image:none}
 html.fdg-reduce-motion .fdg-offer-strip-group[aria-hidden="true"]{display:none}
+
+
+/* Dec 11: single appointment action per viewport; two clear HIPAA notice links. */
+.fdg-mobile-appointment{display:none!important}
+.fdg-privacy-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.footer .fdg-privacy-links a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:1px solid #69b5c9;border-radius:7px;color:#e8f9ff;background:rgba(25,127,160,.18);font:700 11px/1.25 Montserrat,Arial,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.footer .fdg-privacy-links a:hover,.footer .fdg-privacy-links a:focus-visible{background:#187fa4;color:#fff;border-color:#d1f5ff;outline-offset:3px}
+@media(max-width:900px){
+  .links.show{grid-template-rows:repeat(8,minmax(0,1fr))!important;overflow-y:auto!important}
+  .links.show>a.fdg-mobile-appointment{display:flex!important;align-items:center!important;justify-content:center!important;width:100%;padding:10px 12px!important;border-radius:8px;border:1px solid var(--blue)!important;background:var(--blue);color:#fff!important;font:700 clamp(12px,3.3vw,16px)/1.2 Montserrat,Arial,sans-serif!important;letter-spacing:0!important;white-space:normal}
+  .links.show>a.fdg-mobile-appointment:after{display:none!important}
+}
