@@ -298,7 +298,7 @@
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent);
 }
-.fdg-offer-strip-track{display:flex;align-items:center;flex:0 0 max-content;width:max-content;animation:fdg-offer-scroll 47s linear infinite;will-change:transform}
+.fdg-offer-strip-track{display:flex;align-items:center;flex:0 0 max-content;width:max-content;animation:fdg-offer-scroll 47s linear infinite reverse;will-change:transform}
 .fdg-offer-strip-group{display:flex;align-items:center;flex:0 0 auto;gap:12px;padding:10px 12px 10px 0}
 .fdg-offer-pill{
   display:inline-flex;align-items:center;gap:10px;white-space:nowrap;text-decoration:none!important;
