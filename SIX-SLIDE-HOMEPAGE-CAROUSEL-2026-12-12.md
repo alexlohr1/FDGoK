@@ -14,3 +14,6 @@ Notes: The on-image 'Request Appointment' graphics are part of the image, not se
 
 
 Update 2026-12-12 (late): carousel adjusted to auto-slide more clearly, scaled slightly smaller on the homepage, and porcelain smile design slide image replaced with the no-people product artwork.
+
+
+Update 2026-12-12 (continuous loop revision): replaced the one-at-a-time slider with a continuous auto-moving strip that shows all six banners side by side in a seamless loop above the homepage hero. Each banner links to the contact page.
