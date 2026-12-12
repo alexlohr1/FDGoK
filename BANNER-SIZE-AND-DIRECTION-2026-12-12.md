@@ -8,3 +8,7 @@
 - Reduced-motion preferences and pause-on-hover behavior are preserved.
 
 Deploy the ZIP only after previewing desktop and mobile on Vercel.
+
+
+## Follow-up size change
+The six promotional image cards are now 1.5× larger on desktop than in the previous build (desktop CSS from 510–660px to 765–990px). Scrolling duration increased proportionally to preserve approximate motion speed. Mobile cards remain capped at 94vw for usability. The lower Current Specials ticker still moves in its reversed direction.

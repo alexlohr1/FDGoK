@@ -2,10 +2,10 @@
 .fdg-promo-carousel{position:relative;background:#eff8ff;overflow:hidden;border-bottom:1px solid #d9eaf4;isolation:isolate;padding:8px 0 10px}
 .fdg-promo-carousel-inner{position:relative;max-width:1460px;margin:auto;padding:0 12px}
 .fdg-marquee-stage{overflow:hidden;border-radius:16px}
-.fdg-marquee-track{display:flex;width:max-content;will-change:transform;animation:fdgMarqueeLoop 108s linear infinite}
+.fdg-marquee-track{display:flex;width:max-content;will-change:transform;animation:fdgMarqueeLoop 162s linear infinite}
 .fdg-marquee-track:hover,.fdg-marquee-track:focus-within{animation-play-state:paused}
 .fdg-marquee-group{display:flex;gap:12px;min-width:max-content;padding-right:12px}
-.fdg-marquee-item{display:block;flex:0 0 clamp(510px,47.4vw,660px);width:clamp(510px,47.4vw,660px);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(11,60,104,.10);background:#dfeef8;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.fdg-marquee-item{display:block;flex:0 0 clamp(765px,71.1vw,990px);width:clamp(765px,71.1vw,990px);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(11,60,104,.10);background:#dfeef8;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
 .fdg-marquee-item:hover,.fdg-marquee-item:focus-visible{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,60,104,.16);outline:none}
 .fdg-marquee-item img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;background:#dfeef8}
 @keyframes fdgMarqueeLoop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
