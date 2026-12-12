@@ -1,24 +1,34 @@
-/* Continuous six-offer homepage banner loop (2026-12-12). Click any banner to open the contact page. */
-.fdg-promo-carousel{position:relative;background:#eff8ff;overflow:hidden;border-bottom:1px solid #d9eaf4;isolation:isolate;padding:8px 0 10px}
-.fdg-promo-carousel-inner{position:relative;max-width:1460px;margin:auto;padding:0 12px}
-.fdg-marquee-stage{overflow:hidden;border-radius:16px}
-.fdg-marquee-track{display:flex;width:max-content;will-change:transform;animation:fdgMarqueeLoop 162s linear infinite}
-.fdg-marquee-track:hover,.fdg-marquee-track:focus-within{animation-play-state:paused}
-.fdg-marquee-group{display:flex;gap:12px;min-width:max-content;padding-right:12px}
-.fdg-marquee-item{display:block;flex:0 0 clamp(765px,71.1vw,990px);width:clamp(765px,71.1vw,990px);border-radius:16px;overflow:hidden;box-shadow:0 8px 22px rgba(11,60,104,.10);background:#dfeef8;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
-.fdg-marquee-item:hover,.fdg-marquee-item:focus-visible{transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,60,104,.16);outline:none}
-.fdg-marquee-item img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;background:#dfeef8}
-@keyframes fdgMarqueeLoop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:900px){
-  .fdg-promo-carousel{padding:6px 0 8px}
-  .fdg-promo-carousel-inner{padding:0 10px}
-  .fdg-marquee-group{gap:10px;padding-right:10px}
-  .fdg-marquee-item{flex-basis:min(720px,94vw);width:min(720px,94vw);border-radius:14px}
-  .fdg-marquee-track{animation-duration:90s}
+/* Florida Dental Group: centered, auto-advancing six-offer carousel with neighbor peeks. */
+.fdg-peek-carousel{position:relative;overflow:hidden;isolation:isolate;padding:12px 0 6px;background:#eff8ff;border-bottom:1px solid #d8e9f5}
+.fdg-peek-shell{position:relative;max-width:1600px;margin:0 auto}
+.fdg-peek-viewport{width:100%;overflow:hidden;padding:9px 0 15px}
+.fdg-peek-track{position:relative;display:flex;align-items:stretch;gap:18px;width:max-content;will-change:transform;transition:transform .58s cubic-bezier(.25,.76,.32,1)}
+.fdg-peek-slide{flex:0 0 min(990px,74vw);width:min(990px,74vw);min-width:0;border-radius:18px;overflow:hidden;background:#d9ebf8;box-shadow:0 9px 23px rgba(8,59,97,.16);transform:scale(.94);opacity:.75;transition:transform .58s ease,opacity .58s ease;align-self:stretch}
+.fdg-peek-slide.is-current{transform:scale(1);opacity:1;box-shadow:0 12px 30px rgba(8,59,97,.2)}
+.fdg-peek-link{display:block;text-decoration:none;color:#063656;height:100%;outline-offset:-5px}
+.fdg-peek-link:focus-visible{outline:4px solid #0a85c8;outline-offset:-5px}
+.fdg-peek-link img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
+.fdg-peek-mobile-label{display:none}
+.fdg-peek-nav{position:absolute;top:50%;transform:translateY(-53%);z-index:4;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(10,89,153,.22);border-radius:50%;background:rgba(255,255,255,.95);color:#0a4772;font:400 36px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 4px 15px rgba(8,59,97,.20)}
+.fdg-peek-nav:hover,.fdg-peek-nav:focus-visible{background:#fff;color:#0576b5;outline-offset:3px}
+.fdg-peek-prev{left:12px}.fdg-peek-next{right:12px}
+.fdg-peek-actions{display:flex;justify-content:center;align-items:center;gap:15px;min-height:33px}
+.fdg-peek-count{font:700 12px/1.2 Montserrat,Arial,sans-serif;color:#406a82;font-variant-numeric:tabular-nums}
+.fdg-peek-pause{padding:6px 13px;border-radius:99px;border:1px solid #bfd6e6;background:#fff;color:#14557c;font:700 12px/1.2 Montserrat,Arial,sans-serif;cursor:pointer}
+.fdg-peek-pause:hover,.fdg-peek-pause:focus-visible{background:#e4f6ff;outline-offset:3px}
+@media(max-width:900px){.fdg-peek-track{gap:12px}.fdg-peek-slide{width:85vw;flex-basis:85vw}.fdg-peek-nav{width:38px;height:38px;font-size:28px}.fdg-peek-prev{left:6px}.fdg-peek-next{right:6px}}
+@media(max-width:640px){
+ .fdg-peek-carousel{padding:7px 0 3px}
+ .fdg-peek-viewport{padding:5px 0 10px}
+ .fdg-peek-track{gap:10px}
+ .fdg-peek-slide{width:88vw;flex-basis:88vw;border-radius:12px}
+ .fdg-peek-link img{aspect-ratio:3/1}
+ .fdg-peek-mobile-label{display:flex;align-items:center;justify-content:space-between;gap:7px;background:#f6fcff;padding:8px 10px;font:700 11px/1.25 Montserrat,Arial,sans-serif;min-height:43px}
+ .fdg-peek-mobile-label strong{color:#073e63;font-size:11px}
+ .fdg-peek-mobile-label>span{color:#067bb4;white-space:nowrap}
+ .fdg-peek-detail{display:none}
+ .fdg-peek-nav{width:34px;height:34px;top:35%;font-size:27px}
+ .fdg-peek-prev{left:4px}.fdg-peek-next{right:4px}
 }
-@media (max-width:640px){
-  .fdg-marquee-item{flex-basis:min(630px,94vw);width:min(630px,94vw)}
-  .fdg-marquee-track{animation-duration:66s}
-}
-@media (prefers-reduced-motion:reduce){.fdg-marquee-track{animation:none}.fdg-marquee-item{transform:none!important}}
-html.fdg-reduce-motion .fdg-marquee-track{animation:none}
+@media(prefers-reduced-motion:reduce){.fdg-peek-track,.fdg-peek-slide{transition:none!important}}
+html.fdg-reduce-motion .fdg-peek-track,html.fdg-reduce-motion .fdg-peek-slide{transition:none!important}
