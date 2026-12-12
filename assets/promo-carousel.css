@@ -1,12 +1,12 @@
 /* Six-offer homepage slide show (2026-12-12). Original promotional graphics are illustrative; click opens inquiry form. */
-.fdg-promo-carousel{position:relative;background:#eff8ff;overflow:hidden;border-bottom:1px solid #d9eaf4;isolation:isolate}
-.fdg-promo-carousel-inner{position:relative;max-width:1600px;margin:auto}
-.fdg-promo-stage{overflow:hidden}
+.fdg-promo-carousel{position:relative;background:#eff8ff;overflow:hidden;border-bottom:1px solid #d9eaf4;isolation:isolate;padding:10px 0 4px}
+.fdg-promo-carousel-inner{position:relative;max-width:1460px;margin:auto;padding:0 14px}
+.fdg-promo-stage{overflow:hidden;border-radius:18px;box-shadow:0 10px 24px rgba(11,60,104,.08)}
 .fdg-promo-track{display:flex;transform:translateX(0);transition:transform .65s cubic-bezier(.23,.75,.25,1);will-change:transform}
 .fdg-promo-slide{position:relative;flex:0 0 100%;min-width:0}
 .fdg-promo-slide-link{display:block;position:relative;color:#113b65;text-decoration:none;outline-offset:-5px}
 .fdg-promo-slide-link:focus-visible{outline:4px solid #0b75b8;z-index:3}
-.fdg-promo-slide-image{display:block;width:100%;height:auto;aspect-ratio:3 / 1;object-fit:cover}
+.fdg-promo-slide-image{display:block;width:100%;height:auto;aspect-ratio:3 / 1;object-fit:cover;background:#dfeef8}
 .fdg-promo-mobile-info{display:none}
 .fdg-promo-es-cover{position:absolute;inset:0 auto 0 0;width:61%;padding:clamp(12px,2.2vw,35px) clamp(15px,4.8vw,80px);background:linear-gradient(90deg,rgba(247,252,255,.99) 0%,rgba(247,252,255,.98) 72%,rgba(247,252,255,.65) 90%,transparent 100%);display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,.75vw,12px)}
 .fdg-promo-es-brand{display:block;color:#0c3c65;font-size:clamp(12px,1.1vw,19px);font-weight:700}
@@ -17,7 +17,7 @@
 .fdg-promo-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(21,89,143,.24);border-radius:50%;background:rgba(255,255,255,.89);color:#0b456d;font-size:28px;line-height:1;cursor:pointer;z-index:4;box-shadow:0 2px 10px rgba(11,60,104,.12)}
 .fdg-promo-nav:hover,.fdg-promo-nav:focus-visible{background:#fff;border-color:#1079b3;outline-offset:3px}
 .fdg-promo-prev{left:12px}.fdg-promo-next{right:12px}
-.fdg-promo-bottom{position:relative;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 12px;background:#eef8ff}
+.fdg-promo-bottom{position:relative;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 12px 8px;background:#eef8ff}
 .fdg-promo-dots{display:flex;align-items:center;justify-content:center;gap:9px}
 .fdg-promo-dot{width:11px;height:11px;border:0;border-radius:50%;background:#abc9de;cursor:pointer;padding:0}
 .fdg-promo-dot[aria-current="true"]{background:#0878b3;box-shadow:0 0 0 2px #eef8ff,0 0 0 4px #0878b3}
@@ -25,7 +25,7 @@
 .fdg-promo-toggle{border:1px solid #bcd8e7;border-radius:999px;background:#fff;padding:5px 12px;font:700 12px/1.3 Montserrat,Arial,sans-serif;color:#125175;cursor:pointer}
 .fdg-promo-slide-link:hover .fdg-promo-slide-image{filter:brightness(.985)}
 @media (max-width:700px){
- .fdg-promo-slide-image{height:180px;aspect-ratio:auto;object-fit:cover;object-position:80% center}
+ .fdg-promo-slide-image{height:170px;aspect-ratio:auto;object-fit:cover;object-position:80% center}
  .fdg-promo-es-cover{display:none}
  .fdg-promo-mobile-info{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px 14px;background:#f4fbff;min-height:79px}
  .fdg-promo-mobile-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -35,6 +35,6 @@
  .fdg-promo-nav{top:90px;width:34px;height:34px;font-size:24px}
  .fdg-promo-prev{left:7px}.fdg-promo-next{right:7px}
 }
-@media (max-width:420px){.fdg-promo-slide-image{height:156px}.fdg-promo-nav{top:78px}.fdg-promo-mobile-info{padding:11px 14px;gap:8px}.fdg-promo-mobile-title{font-size:14px}.fdg-promo-mobile-price{font-size:13px}.fdg-promo-mobile-cta{font-size:11px;padding:9px 10px}}
+@media (max-width:420px){.fdg-promo-slide-image{height:148px}.fdg-promo-nav{top:78px}.fdg-promo-mobile-info{padding:11px 14px;gap:8px}.fdg-promo-mobile-title{font-size:14px}.fdg-promo-mobile-price{font-size:13px}.fdg-promo-mobile-cta{font-size:11px;padding:9px 10px}}
 @media (prefers-reduced-motion:reduce){.fdg-promo-track{transition:none!important}.fdg-promo-slide-link:hover .fdg-promo-slide-image{filter:none}}
 html.fdg-reduce-motion .fdg-promo-track{transition:none!important}

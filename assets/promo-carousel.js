@@ -9,6 +9,7 @@
   const pause=carousel.querySelector('.fdg-promo-toggle');
   const spanish=document.documentElement.lang.toLowerCase().startsWith('es');
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const INTERVAL_MS=5500;
   let index=0, timer=null, manualPaused=false, hovering=false, focused=false;
   const isReduced=()=>reduced.matches||document.documentElement.classList.contains('fdg-reduce-motion');
   function update(){
@@ -22,7 +23,7 @@
   }
   function canPlay(){return !manualPaused&&!hovering&&!focused&&!document.hidden&&!isReduced();}
   function stop(){if(timer!==null){window.clearInterval(timer);timer=null;}}
-  function sync(){stop();if(canPlay())timer=window.setInterval(()=>{index=(index+1)%slides.length;update();},7000);}
+  function sync(){stop();if(canPlay())timer=window.setInterval(()=>{index=(index+1)%slides.length;update();},INTERVAL_MS);}
   function go(i){index=(i+slides.length)%slides.length;update();sync();}
   prev.addEventListener('click',()=>go(index-1));
   next.addEventListener('click',()=>go(index+1));

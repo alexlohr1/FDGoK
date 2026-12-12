@@ -11,3 +11,6 @@
 - All prior HIPAA PDFs, llms.txt, blog, specials, popup, accessibility controls and forms are preserved.
 
 Notes: The on-image 'Request Appointment' graphics are part of the image, not separate form buttons; the entire slide is clickable. Listed treatments/prices and legal offer disclosures should be reviewed by the responsible dentist before production publication.
+
+
+Update 2026-12-12 (late): carousel adjusted to auto-slide more clearly, scaled slightly smaller on the homepage, and porcelain smile design slide image replaced with the no-people product artwork.
